@@ -1,0 +1,142 @@
+{
+  "description": "Design examples only; no robot actions or task runtime executed.",
+  "valid_model_actions": [
+    {
+      "name": "get_system_context",
+      "arguments": {
+        "include_map_preview": true
+      }
+    },
+    {
+      "name": "find_places",
+      "arguments": {
+        "query": "配电柜",
+        "limit": 5
+      }
+    },
+    {
+      "name": "read_place",
+      "arguments": {
+        "place_ref": "place_ref_01",
+        "view": "history"
+      }
+    },
+    {
+      "name": "start_task",
+      "arguments": {
+        "template_id": "review_place_history",
+        "target_query": "一楼配电柜",
+        "compare_with": "last_observation"
+      }
+    },
+    {
+      "name": "get_task",
+      "arguments": {
+        "task_id": "task_0182"
+      }
+    },
+    {
+      "name": "respond_to_task",
+      "arguments": {
+        "task_id": "task_0182",
+        "action": "select",
+        "option_id": "option_floor_1"
+      }
+    },
+    {
+      "name": "respond_to_task",
+      "arguments": {
+        "task_id": "task_0182",
+        "action": "cancel"
+      }
+    },
+    {
+      "name": "record_user_report",
+      "arguments": {
+        "place_ref": "place_ref_01",
+        "message_ref": "user_message_009"
+      }
+    },
+    {
+      "name": "start_task",
+      "arguments": {
+        "template_id": "register_place",
+        "target_query": "一楼配电柜"
+      }
+    }
+  ],
+  "invalid_model_actions": [
+    {
+      "name": "start_task",
+      "arguments": {
+        "template_id": "shell",
+        "target_query": "配电柜"
+      }
+    },
+    {
+      "name": "start_task",
+      "arguments": {
+        "template_id": "inspect_place",
+        "target_query": "配电柜",
+        "role": "admin"
+      }
+    },
+    {
+      "name": "respond_to_task",
+      "arguments": {
+        "task_id": "task_0182",
+        "action": "succeed"
+      }
+    },
+    {
+      "name": "respond_to_task",
+      "arguments": {
+        "task_id": "task_0182",
+        "action": "select"
+      }
+    },
+    {
+      "name": "find_places",
+      "arguments": {
+        "query": "配电柜",
+        "limit": 1000
+      }
+    },
+    {
+      "name": "record_user_report",
+      "arguments": {
+        "place_ref": "place_ref_01",
+        "message_ref": "user_message_009",
+        "text": "模型自行生成的现场结论"
+      }
+    }
+  ],
+  "waiting_response_example": {
+    "api_version": "0.1",
+    "status": "WAITING",
+    "trace_id": "trace_18",
+    "data": {
+      "task_id": "task_0182",
+      "task_state": "WAITING_SELECTION",
+      "revision": "3",
+      "candidates": [
+        {
+          "option_id": "option_floor_1",
+          "name": "一楼配电柜"
+        },
+        {
+          "option_id": "option_floor_2",
+          "name": "二楼配电柜"
+        }
+      ]
+    },
+    "error": {
+      "code": "AMBIGUOUS_PLACE",
+      "message": "找到两个同名地点，请选择。"
+    },
+    "allowed_actions": [
+      "select",
+      "cancel"
+    ]
+  }
+}

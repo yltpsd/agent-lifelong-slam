@@ -1,0 +1,17 @@
+{
+  "kind": "unchanged source subset",
+  "files": {
+    "__init__.py": {
+      "source": "go2edge_mid360_bridge/go2edge_mid360_bridge/__init__.py",
+      "sha256": "53d51522fe96564464712ae8757bbf41257ea7e0f181119050bc786834864439"
+    },
+    "gate_contract.py": {
+      "source": "go2edge_mid360_bridge/go2edge_mid360_bridge/gate_contract.py",
+      "sha256": "edeafdbd86a5d29e5bdaadbe8797760368a7a7f9f64728c01da12831edb44dd0"
+    },
+    "wire_contract.py": {
+      "source": "go2edge_mid360_bridge/go2edge_mid360_bridge/wire_contract.py",
+      "sha256": "c64a082c27407642325776add8bac264ad6e196548d25265498efa2bf98d9e87"
+    }
+  }
+}

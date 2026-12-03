@@ -1,0 +1,268 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Model-generated action only; trusted envelope is supplied by Gateway",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "get_system_context"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "include_map_preview": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "find_places"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "query"
+          ],
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "search_by": {
+              "enum": ["name", "report"],
+              "default": "name",
+              "description": "Use report to search saved user-report text by keyword when the place name is unknown."
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "default": 5
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "read_place"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "place_ref"
+          ],
+          "properties": {
+            "place_ref": {
+              "$ref": "#/definitions/opaqueRef"
+            },
+            "view": {
+              "enum": [
+                "latest",
+                "history",
+                "report",
+                "tasks"
+              ],
+              "default": "latest"
+            },
+            "cursor": {
+              "$ref": "#/definitions/opaqueRef"
+            },
+            "report_id": {
+              "$ref": "#/definitions/opaqueRef",
+              "description": "Required with view=report. Use a report ID returned for this place."
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "start_task"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "template_id",
+            "target_query"
+          ],
+          "properties": {
+            "template_id": {
+              "enum": [
+                "register_place",
+                "review_place_history",
+                "inspect_place"
+              ]
+            },
+            "target_query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "compare_with": {
+              "enum": [
+                "none",
+                "last_observation"
+              ],
+              "default": "none"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "get_task"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "task_id"
+          ],
+          "properties": {
+            "task_id": {
+              "$ref": "#/definitions/opaqueRef"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "respond_to_task"
+        },
+        "arguments": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "action",
+                "option_id"
+              ],
+              "properties": {
+                "task_id": {
+                  "$ref": "#/definitions/opaqueRef"
+                },
+                "action": {
+                  "const": "select"
+                },
+                "option_id": {
+                  "$ref": "#/definitions/opaqueRef"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "task_id",
+                "action"
+              ],
+              "properties": {
+                "task_id": {
+                  "$ref": "#/definitions/opaqueRef"
+                },
+                "action": {
+                  "enum": [
+                    "resume",
+                    "cancel"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "arguments"
+      ],
+      "properties": {
+        "name": {
+          "const": "record_user_report"
+        },
+        "arguments": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "place_ref",
+            "message_ref"
+          ],
+          "properties": {
+            "place_ref": {
+              "$ref": "#/definitions/opaqueRef"
+            },
+            "message_ref": {
+              "$ref": "#/definitions/opaqueRef"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "opaqueRef": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9_-]+$"
+    }
+  }
+}

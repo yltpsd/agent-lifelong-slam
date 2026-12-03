@@ -1,0 +1,7 @@
+Agent Lifelong SLAM
+
+The application code is distributed under Apache License 2.0.
+This distribution includes the EvergreenSLAM Python egs adapter.
+Its original LICENSE, NOTICE and pinned provenance are retained under
+third_party/evergreen and egs. Gazebo example notices are retained under
+gazebo_trial/assets. See THIRD_PARTY.md for dependency boundaries.

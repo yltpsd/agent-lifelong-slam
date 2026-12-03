@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-lifelong-slam"
+version = "0.4.1"
+description = "Agent tools, persistent place memory, and reviewed map lifecycle"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+dependencies = ["jsonschema>=3.2,<5", "PyYAML>=6,<7"]
+
+[project.scripts]
+agent-slam = "agent_slam.__main__:main"
+agent-slam-mcp = "agent_slam.mcp:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_slam*", "agent_contract*", "agent_runtime*", "agent_mcp*", "agent_lifecycle*", "agent_publication*", "agent_review*", "memory_v2*", "multisession*", "rtab_replay*", "rtab_live*", "rtab_nav_trial*", "gazebo_trial*", "workbench*", "egs*"]
+
+[tool.setuptools.package-data]
+agent_contract = ["*.json"]
+agent_runtime = ["*.json"]
+workbench = ["web/*"]
+gazebo_trial = ["assets/*"]
+rtab_live = ["assets/*.sdf"]
+egs = ["LICENSE", "NOTICE", "UPSTREAM.json"]
+"agent_slam.go2_contract" = ["PROVENANCE.json"]
+agent_slam = ["distribution/*.yml", "harness/*.mjs"]

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="860" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+<title id="title">Agent Lifelong SLAM: focused architecture overview</title>
+<desc id="desc">Five core boxes show an agent requesting an action, a trusted host runtime deciding whether to execute, navigation returning a native result, and durable place memory retained across map versions. The central blue runtime and amber memory form the only saturated focus. Implementation details are in a separate diagram.</desc>
+<defs>
+ <marker id="request" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#19232d"/></marker>
+ <marker id="context" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#68717c"/></marker>
+</defs>
+<rect width="1440" height="860" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif}</style>
+<text x="54" y="52" fill="#19232d" font-size="29" font-weight="700" text-anchor="start">Agent Lifelong SLAM</text>
+<text x="56" y="85" fill="#68717c" font-size="17" font-weight="400" text-anchor="start">Stable places and reports across agent sessions and map versions.</text>
+<text x="1384" y="51" fill="#68717c" font-size="11" font-weight="700" text-anchor="end" letter-spacing="1.5">ARCHITECTURE OVERVIEW</text>
+<line x1="54" y1="111" x2="1386" y2="111" stroke="#c7ccd2"/>
+<rect x="430" y="233" width="580" height="526" rx="4" fill="#ffffff" stroke="#c7ccd2" stroke-width="1.2" stroke-dasharray="6 5"/>
+<rect x="828" y="221" width="165" height="24" rx="2" fill="#ffffff" stroke="#c7ccd2" stroke-width="1"/>
+<text x="910" y="237" fill="#68717c" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="1.2">TRUSTED HOST</text>
+<path d="M375 355H470" fill="none" stroke="#19232d" stroke-width="3" stroke-linejoin="round" marker-end="url(#request)"/>
+<text x="421" y="338" fill="#68717c" font-size="12" font-weight="400" text-anchor="middle">MCP</text>
+<path d="M970 355H1065" fill="none" stroke="#19232d" stroke-width="3" stroke-linejoin="round" marker-end="url(#request)"/>
+<text x="1018" y="338" fill="#68717c" font-size="11" font-weight="400" text-anchor="middle">accepted action</text>
+<path d="M1225 425V480H940V440" fill="none" stroke="#68717c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#context)"/>
+<text x="1120" y="466" fill="#68717c" font-size="12" font-weight="400" text-anchor="middle">native result</text>
+<path d="M720 440V555" fill="none" stroke="#19232d" stroke-width="3" stroke-linejoin="round" marker-end="url(#request)" marker-start="url(#request)"/>
+<text x="739" y="492" fill="#68717c" font-size="13" font-weight="400" text-anchor="start">read / commit</text>
+<path d="M375 639H405V408H470" fill="none" stroke="#68717c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#context)"/>
+<text x="392" y="558" fill="#68717c" font-size="12" font-weight="400" text-anchor="end">map context</text>
+<path d="M720 199V270" fill="none" stroke="#68717c" stroke-width="1.5" stroke-linejoin="round" marker-end="url(#context)"/>
+<g id="node-USER" data-node="USER">
+<text x="720" y="163" fill="#19232d" font-size="15" font-weight="700" text-anchor="middle">User approval</text>
+<text x="720" y="187" fill="#68717c" font-size="13" font-weight="400" text-anchor="middle">Current turn only</text>
+</g>
+<g id="node-AGENT" data-node="AGENT">
+<rect x="55" y="285" width="320" height="140" rx="3" fill="white" stroke="#c7ccd2" stroke-width="1.2"/>
+<text x="77" y="322" fill="#19232d" font-size="25" font-weight="700" text-anchor="start">Agent client</text>
+<text x="77" y="359" fill="#68717c" font-size="17" font-weight="400" text-anchor="start">Codex / DeepSeek Harness</text>
+<text x="77" y="389" fill="#68717c" font-size="16" font-weight="400" text-anchor="start">Natural-language requests</text>
+</g>
+<g id="node-RUNTIME" data-node="RUNTIME">
+<rect x="470" y="270" width="500" height="170" rx="3" fill="#174fb8" stroke="#174fb8" stroke-width="1"/>
+<text x="496" y="300" fill="#eef3ff" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.3">CONTROL AUTHORITY</text>
+<text x="496" y="341" fill="#ffffff" font-size="31" font-weight="700" text-anchor="start">Trusted runtime</text>
+<text x="496" y="377" fill="#eef3ff" font-size="18" font-weight="400" text-anchor="start">Robot Capability API + Gateway</text>
+<text x="496" y="410" fill="#eef3ff" font-size="18" font-weight="400" text-anchor="start">Authorize · execute · reconcile</text>
+</g>
+<g id="node-EXEC" data-node="EXEC">
+<rect x="1065" y="285" width="320" height="140" rx="3" fill="white" stroke="#c7ccd2" stroke-width="1.2"/>
+<text x="1087" y="322" fill="#19232d" font-size="23" font-weight="700" text-anchor="start">Navigation / execution</text>
+<text x="1087" y="359" fill="#68717c" font-size="17" font-weight="400" text-anchor="start">Nav2 + Gazebo · simulation</text>
+<text x="1087" y="389" fill="#68717c" font-size="14" font-weight="400" text-anchor="start">Quadruped bridge: planned</text>
+</g>
+<line x1="54" y1="520" x2="1386" y2="520" stroke="#c7ccd2"/>
+<rect x="54" y="507" width="185" height="26" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="0"/>
+<text x="56" y="525" fill="#68717c" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">PERSISTENT STATE</text>
+<g id="node-MEMORY" data-node="MEMORY">
+<rect x="450" y="555" width="540" height="165" rx="3" fill="#ffbd3f" stroke="#b6770d" stroke-width="1.4"/>
+<text x="477" y="585" fill="#19232d" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.4">REMEMBER ACROSS CHANGE</text>
+<text x="477" y="626" fill="#19232d" font-size="32" font-weight="700" text-anchor="start">Lifelong place memory</text>
+<text x="477" y="661" fill="#19232d" font-size="18" font-weight="400" text-anchor="start">Evergreen egs / M0 · linked task ledger</text>
+<text x="477" y="695" fill="#19232d" font-size="17" font-weight="400" text-anchor="start">Place IDs · original reports · task outcomes</text>
+</g>
+<text x="720" y="746" fill="#19232d" font-size="15" font-weight="600" text-anchor="middle">Same place ID · updated binding · retained report</text>
+<g id="node-MAPS" data-node="MAPS">
+<rect x="55" y="575" width="320" height="128" rx="3" fill="white" stroke="#c7ccd2" stroke-width="1.2"/>
+<text x="77" y="611" fill="#19232d" font-size="23" font-weight="700" text-anchor="start">Map versions</text>
+<text x="77" y="644" fill="#68717c" font-size="17" font-weight="400" text-anchor="start">RTAB-Map / snapshots</text>
+<text x="77" y="674" fill="#68717c" font-size="16" font-weight="400" text-anchor="start">Reviewed rebinding</text>
+</g>
+<line x1="54" y1="788" x2="1386" y2="788" stroke="#c7ccd2"/>
+<text x="56" y="819" fill="#68717c" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1.3">IMPLEMENTATION</text>
+<text x="248" y="819" fill="#68717c" font-size="15" font-weight="400" text-anchor="start">Workbench + Runner · SQLite / outbox · map review · execution adapter</text>
+<text x="1384" y="843" fill="#68717c" font-size="11" font-weight="400" text-anchor="end">Detailed implementation diagram linked in the README</text>
+</svg>

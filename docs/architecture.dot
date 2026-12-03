@@ -1,0 +1,18 @@
+digraph AgentLifelongOverview {
+graph [rankdir=LR,fontname="Arial"];
+node [shape=box,style="rounded,filled",fillcolor="white",fontname="Arial",color="#aeb7c1"];
+AGENT [label="Agent client"];
+RUNTIME [label="Trusted runtime"];
+EXEC [label="Navigation / execution"];
+MEMORY [label="Lifelong place memory"];
+MAPS [label="Map versions"];
+USER [label="User approval"];
+AGENT -> RUNTIME [label="request"];
+USER -> RUNTIME [label="permission"];
+RUNTIME -> EXEC [label="accepted action"];
+EXEC -> RUNTIME [label="native result"];
+RUNTIME -> MEMORY [label="read commit",dir=both];
+MAPS -> RUNTIME [label="map context"];
+RUNTIME [fillcolor="#174fb8",fontcolor="white",color="#174fb8"];
+MEMORY [fillcolor="#ffbd3f",color="#b6770d",penwidth=2];
+}

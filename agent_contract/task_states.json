@@ -1,0 +1,238 @@
+{
+  "contract_version": "0.1",
+  "status": "DESIGN_NOT_IMPLEMENTED",
+  "initial_state": "QUEUED",
+  "terminal_states": [
+    "SUCCEEDED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "states": [
+    "QUEUED",
+    "RESOLVING",
+    "WAITING_SELECTION",
+    "VALIDATING",
+    "RUNNING",
+    "WAITING_CAPABILITY",
+    "NEEDS_REVALIDATION",
+    "COMMITTING",
+    "RECOVERING",
+    "CANCELLING",
+    "SUCCEEDED",
+    "FAILED",
+    "CANCELLED"
+  ],
+  "default_transition": "REJECT",
+  "event_authority": "runtime, validated application command, or authenticated adapter receipt; never free model text",
+  "transitions": [
+    {
+      "from": "QUEUED",
+      "event": "dispatch",
+      "to": "RESOLVING",
+      "guard": "request persisted; template registered"
+    },
+    {
+      "from": "RESOLVING",
+      "event": "unique_target",
+      "to": "VALIDATING",
+      "guard": "entity UUID resolved in authorized scope"
+    },
+    {
+      "from": "RESOLVING",
+      "event": "ambiguous_target",
+      "to": "WAITING_SELECTION",
+      "guard": "bounded candidate set saved with task revision"
+    },
+    {
+      "from": "RESOLVING",
+      "event": "target_missing",
+      "to": "FAILED",
+      "guard": "template requires an existing target and no match found; no side effect"
+    },
+    {
+      "from": "WAITING_SELECTION",
+      "event": "validated_selection",
+      "to": "VALIDATING",
+      "guard": "trusted selection receipt matches current pending question and allowed option"
+    },
+    {
+      "from": "VALIDATING",
+      "event": "requirements_met",
+      "to": "RUNNING",
+      "guard": "template and evidence versions pinned; mode and capabilities permit execution"
+    },
+    {
+      "from": "VALIDATING",
+      "event": "temporarily_unavailable",
+      "to": "WAITING_CAPABILITY",
+      "guard": "required capability registered but not currently ready"
+    },
+    {
+      "from": "VALIDATING",
+      "event": "unsupported_capability",
+      "to": "FAILED",
+      "guard": "required adapter unregistered; no action issued"
+    },
+    {
+      "from": "VALIDATING",
+      "event": "stale_map_context",
+      "to": "NEEDS_REVALIDATION",
+      "guard": "identity or publication epoch changed"
+    },
+    {
+      "from": "RUNNING",
+      "event": "step_completed",
+      "to": "RUNNING",
+      "guard": "receipt matches active action ID; append result once"
+    },
+    {
+      "from": "RUNNING",
+      "event": "capability_lost",
+      "to": "WAITING_CAPABILITY",
+      "guard": "active side effects stopped or reconciled according to adapter policy"
+    },
+    {
+      "from": "RUNNING",
+      "event": "map_changed",
+      "to": "NEEDS_REVALIDATION",
+      "guard": "publication barrier acquired; active action accounted for"
+    },
+    {
+      "from": "RUNNING",
+      "event": "all_steps_evidenced",
+      "to": "COMMITTING",
+      "guard": "all required receipts/evidence exist; persist memory request ID before call"
+    },
+    {
+      "from": "RUNNING",
+      "event": "confirmed_failure",
+      "to": "FAILED",
+      "guard": "effect known; partial outcomes retained; retry policy exhausted"
+    },
+    {
+      "from": "WAITING_CAPABILITY",
+      "event": "capability_restored",
+      "to": "VALIDATING",
+      "guard": "retry/resume policy permits; fresh state read"
+    },
+    {
+      "from": "NEEDS_REVALIDATION",
+      "event": "revalidation_requested",
+      "to": "VALIDATING",
+      "guard": "publication barrier resolved; target UUID retained; fresh map context available"
+    },
+    {
+      "from": "COMMITTING",
+      "event": "commit_receipts_saved",
+      "to": "SUCCEEDED",
+      "guard": "memory COMMITTED or read-only completion plus task result durably saved"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "reconciled_before_execution",
+      "to": "VALIDATING",
+      "guard": "no unaccounted side effects; target and pending request preserved"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "reconciled_selection",
+      "to": "WAITING_SELECTION",
+      "guard": "no action in flight; original pending choice restored"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "reconciled_inflight",
+      "to": "RUNNING",
+      "guard": "adapter confirms the same live action ID; no duplicate dispatch"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "reconciled_commit",
+      "to": "COMMITTING",
+      "guard": "reuse original memory request ID and pending results"
+    },
+    {
+      "from": "RECOVERING",
+      "event": "reconciled_cancel",
+      "to": "CANCELLING",
+      "guard": "restore cancel request and reconcile authoritative effect state"
+    },
+    {
+      "from": "CANCELLING",
+      "event": "cancel_verified",
+      "to": "CANCELLED",
+      "guard": "all actions stopped or absent; partial effects recorded"
+    },
+    {
+      "from": "CANCELLING",
+      "event": "completion_preceded_cancel",
+      "to": "COMMITTING",
+      "guard": "all template steps already completed with authoritative receipts; preserve actual outcome"
+    },
+    {
+      "from": "RESOLVING",
+      "event": "new_entity_allowed",
+      "to": "VALIDATING",
+      "guard": "register_place template; name free in authorized parent scope"
+    },
+    {
+      "from": "RESOLVING",
+      "event": "target_name_conflict",
+      "to": "FAILED",
+      "guard": "register_place name conflict; no new entity or action created"
+    }
+  ],
+  "shared_rules": [
+    {
+      "from": [
+        "QUEUED",
+        "RESOLVING",
+        "WAITING_SELECTION",
+        "VALIDATING",
+        "RUNNING",
+        "WAITING_CAPABILITY",
+        "NEEDS_REVALIDATION",
+        "COMMITTING",
+        "CANCELLING"
+      ],
+      "event": "restart_or_unknown_effect",
+      "to": "RECOVERING",
+      "guard": "recovery action and prior phase persisted; never blindly resend unknown action"
+    },
+    {
+      "from": [
+        "QUEUED",
+        "RESOLVING",
+        "WAITING_SELECTION",
+        "VALIDATING",
+        "RUNNING",
+        "WAITING_CAPABILITY",
+        "NEEDS_REVALIDATION"
+      ],
+      "event": "authorized_cancel",
+      "to": "CANCELLING",
+      "guard": "trusted cancellation command; current revision matches"
+    }
+  ],
+  "explicit_non_transitions": [
+    {
+      "event": "model_says_success",
+      "effect": "no task mutation"
+    },
+    {
+      "event": "model_connection_lost",
+      "effect": "keep persistent task state; follow execution policy independently"
+    },
+    {
+      "event": "terminal_duplicate_request",
+      "effect": "return original task/result; do not reopen terminal state"
+    },
+    {
+      "event": "cancel_during_committing_or_recovery",
+      "effect": "record cancel intent; reconcile committed or unknown effects before any terminal decision"
+    }
+  ],
+  "event_aliases": {
+    "unknown_action_timeout": "restart_or_unknown_effect"
+  }
+}

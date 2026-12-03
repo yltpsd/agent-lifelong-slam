@@ -1,0 +1,174 @@
+{
+  "repository": "ThomasZB/EvergreenSLAM",
+  "commit": "cf6bae40400178610ee0583f5fdde8fde05a2872",
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "export_path": "third_party/evergreen/LICENSE"
+    },
+    {
+      "path": "NOTICE",
+      "git_blob_sha": "f5a5eedf9a5c77b3d2328fd2037f8540378c177e",
+      "sha256": "dfc977c596d5a3674621947181a253fc19f2d47cde6db7286573b05e50bf532d",
+      "bytes": 792,
+      "export_path": "third_party/evergreen/NOTICE"
+    },
+    {
+      "path": "adapters/agent/egs/egs/__init__.py",
+      "git_blob_sha": "660e680475bb86f1dee77994a887975d88151a8e",
+      "sha256": "2fa68778654d61d9513b5057f08ed89530333978be2fa52683ee99b1266221f9",
+      "bytes": 111,
+      "export_path": "egs/__init__.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/__main__.py",
+      "git_blob_sha": "dd8a8c90e6b7af74ed3657ef5b74aaa5ebf0abd4",
+      "sha256": "13a1a5b340cdcfc1902b62be90e508c7c71886000d5bf087e7854aadf09fb35e",
+      "bytes": 52,
+      "export_path": "egs/__main__.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/cli.py",
+      "git_blob_sha": "b3c7a3c9574461004138a8b31b44bdce0ef056be",
+      "sha256": "3a4c770761bd160b3615b71e9fcac7159cdc1d266b129075b507df125a6d517e",
+      "bytes": 21469,
+      "export_path": "egs/cli.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/client.py",
+      "git_blob_sha": "a5ea9b15e7f933ff6501ea46a5ed47b1b3dc9b61",
+      "sha256": "473649b8223525698d958bc8935b7693885c918638cdff3fcbf3dfdb287eb004",
+      "bytes": 8653,
+      "export_path": "egs/client.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/commands.py",
+      "git_blob_sha": "440bd5c6d0ef25aa11408243ab430cafc05467cc",
+      "sha256": "5a0e1bd24eb19250de32a870eaaf68df1cd664d099bbcb02e9166af307d09225",
+      "bytes": 26948,
+      "export_path": "egs/commands.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/config.py",
+      "git_blob_sha": "63c4de794a9010aed06d8f2af9481e07acfe309c",
+      "sha256": "e484230d5fc7443e8bd684c3232141a2f721dde73d56ce8d4d014622f908c547",
+      "bytes": 2098,
+      "export_path": "egs/config.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/context.py",
+      "git_blob_sha": "a3f4a736d4ce41a33f8f3a3ecfd970d3dd1b9daa",
+      "sha256": "a81ecf49a5f784d6ab4ac448259b10059d1d1643eae349d91efa569d236dc54f",
+      "bytes": 5443,
+      "export_path": "egs/context.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/fmt.py",
+      "git_blob_sha": "0239bb6058c04510e148ec7c1c8d3c41b6737960",
+      "sha256": "e1bddb128b7c1795daf7ba2d07aeb4f08b9271f0caa8b88ae017bcb8e521ebae",
+      "bytes": 4059,
+      "export_path": "egs/fmt.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/fscmd.py",
+      "git_blob_sha": "261081ceb6f9be021a3f67f374a15803f61f8527",
+      "sha256": "fd28b7435e92554b69af441da0bbbb205cfb44a031284234087d8b2f66e8c1c0",
+      "bytes": 3877,
+      "export_path": "egs/fscmd.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/jsonout.py",
+      "git_blob_sha": "b315884db2ffc233a027fe1a750637c18af40c49",
+      "sha256": "6ff49f3fdbb02e4c05be778fe6eb519b4e0c8be6f6222c5fbf8297637f6cfdfa",
+      "bytes": 1104,
+      "export_path": "egs/jsonout.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/maps.py",
+      "git_blob_sha": "62e56f44f03f8077ae6da489d40d8e9544f6e662",
+      "sha256": "32005233ba29d40bb4d6ea6ad9042f7738ef4b1920290721381e1da8d4c25152",
+      "bytes": 2350,
+      "export_path": "egs/maps.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/mcp.py",
+      "git_blob_sha": "5ebeaebdaf839c6e427834c9809e00c1fe08000f",
+      "sha256": "fe601d3ae5d524689b72276442094c5454fd972774e5cc6bb86993f79f3e9a65",
+      "bytes": 5612,
+      "export_path": "egs/mcp.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/mcptools.py",
+      "git_blob_sha": "3e0e45cf26cc11d5cf094a8b83a6ef3b6fc340f4",
+      "sha256": "3dd241fd49cededde2263d2312cbad582062c99ef3576d5ef4e6d51f63e037f3",
+      "bytes": 10850,
+      "export_path": "egs/mcptools.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/memory.py",
+      "git_blob_sha": "b4dce4358300f91cfba5b3a528f32eef924ef5c3",
+      "sha256": "937428a97f098590aa40e3620f8a186e7c2ea53ac9dbca729c88b3ac22e193b8",
+      "bytes": 8521,
+      "export_path": "egs/memory.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/pose.py",
+      "git_blob_sha": "dd9540c7051d1ba14031f1091ce0644e5152adda",
+      "sha256": "6b9f35856af4ac03db05c3ce881fd688c59e92c24259fafe6de172990f42eba3",
+      "bytes": 3170,
+      "export_path": "egs/pose.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/se2.py",
+      "git_blob_sha": "2fdcf5b1bb49d7257fb5fcd3b1e33b874918a9fc",
+      "sha256": "232c8ac6c5aa69995a7c82f13fa626c19bba36f393f7229596c4ce211587ce70",
+      "bytes": 558,
+      "export_path": "egs/se2.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/sessions.py",
+      "git_blob_sha": "9aebd163dbdfa5bde377b5a1d93eb8aa8ee2e240",
+      "sha256": "5fef12d182a7f11677f552d9f1904390c56946a665999d14fe07dd811a5bd339",
+      "bytes": 6932,
+      "export_path": "egs/sessions.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/skill.py",
+      "git_blob_sha": "4695ca322e71412c389d006ccde6fb5661c96447",
+      "sha256": "07e06a7f490d9394dad73d3c41fab8cb2798b3a9d39409d220ed5b69bce8f2e7",
+      "bytes": 1171,
+      "export_path": "egs/skill.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/store.py",
+      "git_blob_sha": "3294ec1d3ee2154f4bc3e3f5ac028df3cdc74137",
+      "sha256": "4f038d9eddab7599ab517fb8d96d8cb943bacfa7fda7669b98fe019101c7a678",
+      "bytes": 14938,
+      "export_path": "egs/store.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/view.py",
+      "git_blob_sha": "9379b4ae609a0befca323a87d07494123a0552b8",
+      "sha256": "dd809fb9f53dba6295f3b1d709959ddb2e78f32e009a012271c87591c5725729",
+      "bytes": 4964,
+      "export_path": "egs/view.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/yamlmini.py",
+      "git_blob_sha": "bd57d2737d144943a8b34039e166f30e66461b85",
+      "sha256": "8817e1a87f0e4ea959bf53b9a0de98c423a226c5435dcb86381dc51d0bae9014",
+      "bytes": 6405,
+      "export_path": "egs/yamlmini.py"
+    },
+    {
+      "path": "adapters/agent/egs/egs/zones.py",
+      "git_blob_sha": "d386f05c691faae90f8ffa91a9fc92cc278cc925",
+      "sha256": "c2b07c27e7d7ee018cbe6ef0dc1b86224c3005ab055458c6151bb288f447f447",
+      "bytes": 10482,
+      "export_path": "egs/zones.py"
+    }
+  ]
+}

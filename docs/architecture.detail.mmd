@@ -1,0 +1,40 @@
+flowchart TB
+  USER["User / operator<br/>Original input + explicit choices"]
+  AGENT["Agent client<br/>DeepSeek Harness / Codex / MCP"]
+  API["DeepSeek official API<br/>Pinned Harness model route"]
+
+  subgraph HOST["TRUSTED HOST"]
+    WB["Workbench<br/>Raw input, turn grants, human review"]
+    RUNNER["Host Runner<br/>Durable claim / model session / completion"]
+    MCP["Robot Capability API / MCP<br/>Probe-safe, current-turn capability"]
+    GW["Gateway + task runtime<br/>Authorization / map version / localization<br/>Readiness / idempotency / durable outcomes"]
+    MEMORY["Evergreen egs + M0<br/>Stable place IDs, original reports<br/>Provenance + transaction journal"]
+    LEDGER["SQLite task ledger<br/>Tasks, actions, outbox<br/>Receipts + HELD / reconciliation"]
+    MAPS["Map lifecycle<br/>Published snapshots + bindings<br/>Evidenced migration + version checks"]
+    EXEC["Execution adapter<br/>submit / query / cancel<br/>Persistent action identity"]
+    WB -->|queued turn| RUNNER
+    RUNNER -.->|rotate capability| MCP
+    MCP <-->|validated tool requests / results| GW
+    GW <--> MEMORY
+    GW <--> LEDGER
+    GW <--> MAPS
+    GW <--> EXEC
+    WB -.->|operator confirmation| MAPS
+  end
+
+  RTAB["Map / localization providers<br/>RTAB-Map or recorded snapshots<br/>Live pose only when available"]
+  SIM["Nav2 + Gazebo<br/>Public synthetic-map demo<br/>Labeled known-world pose gate<br/>Native goal UUID + result"]
+  ROBOT["Physical quadruped<br/>Future bridge + sensor acceptance"]
+  USER -->|trusted input / review| WB
+  RUNNER <-->|raw turn / final answer| AGENT
+  AGENT <-->|Harness: official API| API
+  AGENT <-->|tool use| MCP
+  MAPS <-->|provider interface| RTAB
+  EXEC <-->|goal / native receipt| SIM
+  EXEC -.->|adapter contract| ROBOT
+
+  classDef ordinary fill:#ffffff,stroke:#aab2bc,color:#19232d
+  class USER,AGENT,API,WB,RUNNER,MCP,LEDGER,MAPS,EXEC,RTAB,SIM ordinary
+  style GW fill:#174fb8,color:#ffffff,stroke:#174fb8,stroke-width:2px
+  style MEMORY fill:#ffbd3f,color:#19232d,stroke:#b6770d,stroke-width:2px
+  style ROBOT fill:#ffffff,stroke:#9ba4af,stroke-dasharray:5 5,color:#68717c

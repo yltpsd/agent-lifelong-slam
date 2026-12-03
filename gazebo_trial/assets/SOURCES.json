@@ -1,0 +1,15 @@
+{
+  "retrieved": "2026-10-28",
+  "files": [
+    {
+      "file": "upstream_diff_drive.sdf",
+      "url": "https://raw.githubusercontent.com/gazebosim/gz-sim/ign-gazebo6/examples/worlds/diff_drive.sdf",
+      "sha256": "b4a68bb01e4c695bc27bdef4eca17f466ca935e693fe46c84cdf1eadb2762499"
+    },
+    {
+      "file": "upstream_LICENSE",
+      "url": "https://raw.githubusercontent.com/gazebosim/gz-sim/ign-gazebo6/LICENSE",
+      "sha256": "e1925845017bf307c7d465af432e8bb20cbb6ce17b10cd323af59da717753075"
+    }
+  ]
+}

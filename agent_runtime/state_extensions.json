@@ -1,0 +1,8 @@
+{
+  "runtime_version":"0.1.1",
+  "base":"agent_contract/task_states.json",
+  "reason":"A task may crash while QUEUED or RESOLVING before any target or side effect exists; restore deterministic resolution rather than skipping it.",
+  "transitions":[
+    {"from":"RECOVERING","event":"reconciled_resolution","to":"RESOLVING","guard":"no external effect, no pending M0 commit, no completed selection; restore target resolution and name reservation"}
+  ]
+}

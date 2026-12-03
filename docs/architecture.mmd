@@ -1,0 +1,15 @@
+flowchart LR
+  AGENT["Agent client"]
+  RUNTIME["Trusted runtime"]
+  EXEC["Navigation / execution"]
+  MEMORY["Lifelong place memory"]
+  MAPS["Map versions"]
+  USER["User approval"]
+  AGENT -->|request| RUNTIME
+  USER -->|permission| RUNTIME
+  RUNTIME -->|accepted action| EXEC
+  EXEC -->|native result| RUNTIME
+  RUNTIME <-->|read commit| MEMORY
+  MAPS -->|map context| RUNTIME
+  style RUNTIME fill:#174fb8,color:#ffffff,stroke:#174fb8
+  style MEMORY fill:#ffbd3f,color:#19232d,stroke:#b6770d,stroke-width:2px
