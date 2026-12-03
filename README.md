@@ -8,7 +8,12 @@ An operator reports water near a cabinet. The map is updated, the robot restarts
 
 This project builds that application layer around existing SLAM and navigation software. It exposes a Robot Capability API over MCP, with persistent place and task memory, reviewed map migration, and a workbench for human decisions. The host owns authorization, durable state, and execution; the model interprets requests and uses tools.
 
-**Status:** v0.4.1, validated with offline data and simulation. **Target:** quadruped robots; the standalone navigation demo uses a public differential-drive Gazebo world. **Development:** implemented and tested iteratively with OpenAI Codex. **License:** Apache-2.0.
+| Item | Description |
+| --- | --- |
+| Version | `v0.4.1`; validated with offline data and simulation |
+| Target | Quadruped robots; the standalone navigation demo uses a public differential-drive Gazebo world |
+| Development | Implemented and tested iteratively with OpenAI Codex |
+| License | Apache-2.0 |
 
 ## Architecture
 
